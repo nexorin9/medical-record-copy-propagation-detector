@@ -1,0 +1,121 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>病历复制传播轨迹检测系统 - v1.0.0</title><meta name="description" content="Documentation for 病历复制传播轨迹检测系统"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script><script async src="assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar"><div class="tsd-toolbar-contents container"><a href="index.html" class="title">病历复制传播轨迹检测系统 - v1.0.0</a><div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/><ul role="listbox" id="tsd-search-results"></ul><div id="tsd-search-status" aria-live="polite" aria-atomic="true"><div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header><div class="container container-main"><div class="col-content"><div class="tsd-page-title"><h1>病历复制传播轨迹检测系统 - v1.0.0</h1></div><div class="tsd-panel tsd-typography"><h1 id="medical-record-copy-propagation-detector" class="tsd-anchor-link">medical-record-copy-propagation-detector<a href="#medical-record-copy-propagation-detector" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>病历复制传播轨迹检测系统</p>
+<h2 id="项目简介" class="tsd-anchor-link">项目简介<a href="#项目简介" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>用 SimHash 文本相似度检测跨文档复制传播轨迹，构建「冰冻错误网」可视化，识别模板病历扩散模式。</p>
+<h2 id="核心功能" class="tsd-anchor-link">核心功能<a href="#核心功能" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><strong>多格式文档加载器</strong>：支持 txt/json/csv 格式病历文档</li>
+<li><strong>SimHash 指纹引擎</strong>：基于 n-gram + 中文分词计算文档指纹</li>
+<li><strong>相似度匹配器</strong>：两两比对计算相似度矩阵</li>
+<li><strong>传播链构建引擎</strong>：基于时间序构建有向无环图（DAG）</li>
+<li><strong>冰冻错误网可视化</strong>：ECharts 力导向图 + 桑基图</li>
+<li><strong>HTML 报告生成器</strong>：综合分析报告</li>
+<li><strong>CSV 导出功能</strong>：相似对/传播链/统计数据导出</li>
+</ul>
+<h2 id="技术栈" class="tsd-anchor-link">技术栈<a href="#技术栈" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>Node.js / TypeScript</li>
+<li>natural + nodejieba（中文分词 + SimHash）</li>
+<li>ECharts（可视化）</li>
+<li>Jest（测试）</li>
+</ul>
+<h2 id="快速开始" class="tsd-anchor-link">快速开始<a href="#快速开始" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="安装依赖" class="tsd-anchor-link">安装依赖<a href="#安装依赖" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span>
+</code><button type="button">Copy</button></pre>
+
+<h3 id="运行分析" class="tsd-anchor-link">运行分析<a href="#运行分析" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">start</span><span class="hl-1"> </span><span class="hl-3">--</span><span class="hl-1"> </span><span class="hl-3">--input</span><span class="hl-1"> </span><span class="hl-2">./data</span><span class="hl-1"> </span><span class="hl-3">--output</span><span class="hl-1"> </span><span class="hl-2">./output</span>
+</code><button type="button">Copy</button></pre>
+
+<h3 id="查看帮助" class="tsd-anchor-link">查看帮助<a href="#查看帮助" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">start</span><span class="hl-1"> </span><span class="hl-3">--</span><span class="hl-1"> </span><span class="hl-3">--help</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="项目结构" class="tsd-anchor-link">项目结构<a href="#项目结构" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code><span class="hl-4">medical</span><span class="hl-1">-</span><span class="hl-4">record</span><span class="hl-1">-</span><span class="hl-4">copy</span><span class="hl-1">-</span><span class="hl-4">propagation</span><span class="hl-1">-</span><span class="hl-4">detector</span><span class="hl-1">/</span><br/><span class="hl-1">├── </span><span class="hl-4">src</span><span class="hl-1">/</span><br/><span class="hl-1">│   ├── </span><span class="hl-4">cli</span><span class="hl-1">.</span><span class="hl-4">ts</span><span class="hl-1">           # </span><span class="hl-5">CLI</span><span class="hl-1"> </span><span class="hl-4">入口</span><br/><span class="hl-1">│   ├── </span><span class="hl-4">index</span><span class="hl-1">.</span><span class="hl-4">ts</span><span class="hl-1">         # </span><span class="hl-4">主程序入口</span><br/><span class="hl-1">│   ├── </span><span class="hl-4">engine</span><span class="hl-1">/          # </span><span class="hl-4">核心引擎</span><br/><span class="hl-1">│   │   ├── </span><span class="hl-4">document</span><span class="hl-1">-</span><span class="hl-4">loader</span><span class="hl-1">.</span><span class="hl-4">ts</span><br/><span class="hl-1">│   │   ├── </span><span class="hl-4">simhash</span><span class="hl-1">-</span><span class="hl-4">engine</span><span class="hl-1">.</span><span class="hl-4">ts</span><br/><span class="hl-1">│   │   ├── </span><span class="hl-4">similarity</span><span class="hl-1">-</span><span class="hl-4">matcher</span><span class="hl-1">.</span><span class="hl-4">ts</span><br/><span class="hl-1">│   │   ├── </span><span class="hl-4">propagation</span><span class="hl-1">-</span><span class="hl-4">chain</span><span class="hl-1">.</span><span class="hl-4">ts</span><br/><span class="hl-1">│   │   └── </span><span class="hl-4">frozen</span><span class="hl-1">-</span><span class="hl-4">error</span><span class="hl-1">-</span><span class="hl-4">network</span><span class="hl-1">.</span><span class="hl-4">ts</span><br/><span class="hl-1">│   ├── </span><span class="hl-4">report</span><span class="hl-1">/          # </span><span class="hl-4">报告生成</span><br/><span class="hl-1">│   │   ├── </span><span class="hl-4">frozen</span><span class="hl-1">-</span><span class="hl-4">network</span><span class="hl-1">-</span><span class="hl-4">visualizer</span><span class="hl-1">.</span><span class="hl-4">ts</span><br/><span class="hl-1">│   │   ├── </span><span class="hl-4">html</span><span class="hl-1">-</span><span class="hl-4">reporter</span><span class="hl-1">.</span><span class="hl-4">ts</span><br/><span class="hl-1">│   │   └── </span><span class="hl-4">csv</span><span class="hl-1">-</span><span class="hl-4">exporter</span><span class="hl-1">.</span><span class="hl-4">ts</span><br/><span class="hl-1">│   └── </span><span class="hl-4">utils</span><span class="hl-1">/           # </span><span class="hl-4">工具函数</span><br/><span class="hl-1">├── </span><span class="hl-4">tests</span><span class="hl-1">/               # </span><span class="hl-4">测试文件</span><br/><span class="hl-1">├── </span><span class="hl-4">data</span><span class="hl-1">/                # </span><span class="hl-4">测试数据</span><br/><span class="hl-1">└── </span><span class="hl-4">output</span><span class="hl-1">/              # </span><span class="hl-4">输出目录</span>
+</code><button>Copy</button></pre>
+
+<h2 id="参数说明" class="tsd-anchor-link">参数说明<a href="#参数说明" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--input</td>
+<td>输入目录</td>
+<td>必填</td>
+</tr>
+<tr>
+<td>--output</td>
+<td>输出目录</td>
+<td>./output</td>
+</tr>
+<tr>
+<td>--threshold</td>
+<td>相似度阈值</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>--format</td>
+<td>输入格式 (json/txt/csv/all)</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<h2 id="输出示例" class="tsd-anchor-link">输出示例<a href="#输出示例" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><code>report.html</code> - 综合分析报告</li>
+<li><code>similar_pairs.csv</code> - 相似文档对明细</li>
+<li><code>propagation_chains.csv</code> - 传播链数据</li>
+<li><code>network_stats.csv</code> - 网络统计</li>
+</ul>
+<h2 id="适用场景" class="tsd-anchor-link">适用场景<a href="#适用场景" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>病案室：发现模板病历扩散模式</li>
+<li>质控办：识别不规范复制行为</li>
+<li>医务科：追溯病历传播源头</li>
+<li>信息科：检测病历异常相似度</li>
+</ul>
+<h2 id="相关文档" class="tsd-anchor-link">相关文档<a href="#相关文档" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><a href="media/INSTALL.md">安装指南</a> - 详细安装说明</li>
+<li><a href="media/USAGE.md">使用说明</a> - 完整参数说明</li>
+<li><a href="media/EXAMPLES.md">使用示例</a> - 实际案例分析</li>
+<li><a href="media/TROUBLESHOOTING.md">故障排查</a> - 常见问题解决</li>
+<li><a href="media/docs">API文档</a> - 代码 API 文档（需运行 <code>npm run docs</code> 生成）</li>
+</ul>
+<hr>
+<h2 id="支持作者" class="tsd-anchor-link">支持作者<a href="#支持作者" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>如果您觉得这个项目对您有帮助，欢迎打赏支持！
+Wechat:gdgdmp
+<img src="media/buymeacoffee.png" alt="Buy Me a Coffee"></p>
+<p><strong>Buy me a coffee (crypto)</strong></p>
+<table>
+<thead>
+<tr>
+<th>币种</th>
+<th>地址</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BTC</td>
+<td><code>bc1qc0f5tv577z7yt59tw8sqaq3tey98xehy32frzd</code></td>
+</tr>
+<tr>
+<td>ETH / USDT</td>
+<td><code>0x3b7b6c47491e4778157f0756102f134d05070704</code></td>
+</tr>
+<tr>
+<td>SOL</td>
+<td><code>6Xuk373zc6x6XWcAAuqvbWW92zabJdCmN3CSwpsVM6sd</code></td>
+</tr>
+</tbody>
+</table>
+</div></div><div class="col-sidebar"><div class="page-menu"><div class="tsd-navigation settings"><details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg><h3>Settings</h3></summary><div class="tsd-accordion-details"><div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span><ul id="tsd-filter-options"><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-private" name="private"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Private</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div><div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div><details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg><h3>On This Page</h3></summary><div class="tsd-accordion-details"><a href="#medical-record-copy-propagation-detector"><span>medical-<wbr/>record-<wbr/>copy-<wbr/>propagation-<wbr/>detector</span></a><ul><li><a href="#项目简介"><span>项目简介</span></a></li><li><a href="#核心功能"><span>核心功能</span></a></li><li><a href="#技术栈"><span>技术栈</span></a></li><li><a href="#快速开始"><span>快速开始</span></a></li><li><ul><li><a href="#安装依赖"><span>安装依赖</span></a></li><li><a href="#运行分析"><span>运行分析</span></a></li><li><a href="#查看帮助"><span>查看帮助</span></a></li></ul></li><li><a href="#项目结构"><span>项目结构</span></a></li><li><a href="#参数说明"><span>参数说明</span></a></li><li><a href="#输出示例"><span>输出示例</span></a></li><li><a href="#适用场景"><span>适用场景</span></a></li><li><a href="#相关文档"><span>相关文档</span></a></li><li><a href="#支持作者"><span>支持作者</span></a></li></ul></div></details></div><div class="site-menu"><nav class="tsd-navigation"><a href="modules.html">病历复制传播轨迹检测系统 - v1.0.0</a><ul class="tsd-small-nested-navigation" id="tsd-nav-container"><li>Loading...</li></ul></nav></div></div></div><footer><p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer><div class="overlay"></div></body></html>

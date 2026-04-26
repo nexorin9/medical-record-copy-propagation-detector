@@ -1,0 +1,8 @@
+{
+  "inputDir": "./data",
+  "outputDir": "./output",
+  "threshold": 0.85,
+  "format": "all",
+  "parallel": 4,
+  "verbose": false
+}

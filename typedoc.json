@@ -1,0 +1,40 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "src/index.ts",
+    "src/cli.ts",
+    "src/engine/document-loader.ts",
+    "src/engine/simhash-engine.ts",
+    "src/engine/similarity-matcher.ts",
+    "src/engine/propagation-chain.ts",
+    "src/engine/frozen-error-network.ts",
+    "src/engine/source-tracer.ts",
+    "src/engine/fragment-locator.ts",
+    "src/engine/incremental-analyzer.ts",
+    "src/engine/performance.ts",
+    "src/report/html-reporter.ts",
+    "src/report/csv-exporter.ts",
+    "src/report/frozen-network-visualizer.ts",
+    "src/report/timeline-visualizer.ts",
+    "src/report/heatmap-visualizer.ts",
+    "src/report/pdf-exporter.ts",
+    "src/report/summary-reporter.ts",
+    "src/utils/config-loader.ts",
+    "src/utils/error-handler.ts",
+    "src/utils/logger.ts",
+    "src/cli/interactive-cli.ts"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "docs",
+  "name": "病历复制传播轨迹检测系统",
+  "includeVersion": true,
+  "readme": "README.md",
+  "excludePrivate": false,
+  "excludeProtected": false,
+  "excludeExternals": false,
+  "validation": {
+    "invalidLink": true,
+    "notExported": true
+  },
+  "plugin": []
+}
